@@ -4,6 +4,58 @@
 
 `CustomImage` is a versatile SwiftUI abstraction that unifies static and remote image rendering into a single interface. It supports image tinting, custom placeholders, and fallback options — and leverages [CachedAsyncImage](https://github.com/petomuro/CachedAsyncImage) for efficient remote image handling with memory and disk caching.
 
+## 📋 Requirements
+
+- iOS 15+
+- Swift 6.1+ (Xcode 16.3+)
+
+## 📦 Installation
+
+### Xcode
+
+1. **File → Add Package Dependencies…**
+2. Enter `https://github.com/petomuro/CustomImage`
+3. Choose **Up to Next Major Version** from `1.0.0`
+
+### Package.swift
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/petomuro/CustomImage", from: "1.0.0")
+],
+targets: [
+    .target(
+        name: "YourTarget",
+        dependencies: ["CustomImage"]
+    )
+]
+```
+
+[CachedAsyncImage](https://github.com/petomuro/CachedAsyncImage) is resolved automatically as a dependency.
+
+## 🚀 Quick Start
+
+```swift
+import CustomImage
+import SwiftUI
+
+struct AvatarView: View {
+    let url: URL?
+
+    var body: some View {
+        CustomImage.remote(
+            url: url,
+            placeholder: Image(systemName: "person.crop.circle"),
+            placeholderColor: .gray
+        )
+        .view()
+        .scaledToFill()
+        .frame(width: 48, height: 48)
+        .clipShape(Circle())
+    }
+}
+```
+
 ## 🧱 Enum Definition
 
 ```swift
@@ -44,44 +96,33 @@ func view(isResizable: Bool = true, mode: CustomImageRenderingMode = .original) 
 
 ## ✅ Recommended Usage
 
-Outside of UI components, prefer using native `Image` for static assets — unless you're displaying a `.remote` or `.remoteIncludingRemotePlaceholder`.
+Use `CustomImage` when rendering remote images (`.remote`, `.remoteIncludingRemotePlaceholder`), where it handles loading, caching, and fallback logic for you.
 
-In those cases, `CustomImage` is necessary to handle loading, caching, and fallback logic properly.
-
-### ✅ Use `CustomImage` in components or when rendering remote images:
+It also works well as the image type of your own reusable components, so a component can accept both local and remote images through one parameter:
 
 ```swift
-// Used inside a component – recommended:
-CustomButton(
-    theme: .light,
-    style: .solidPrimary,
-    size: .normal,
-    icon: .app(image: Image("icon-starsharp-solid"), color: nil),
-    title: "Ok",
-    action: {
-        storeOpened = true
-    },
-    fullWidth: true,
-    badge: false
-)
-.disabled(storeOpened)
+struct IconButton: View {
+    let icon: CustomImage
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            icon.view()
+                .scaledToFit()
+                .frame(width: 24, height: 24)
+        }
+    }
+}
+
+IconButton(icon: .app(image: Image(systemName: "star.fill"), color: .yellow)) { }
+IconButton(icon: .remote(url: iconURL, placeholder: Image(systemName: "photo"))) { }
 ```
 
-```swift
-// Used for remote image loading – also recommended:
-CustomImage.remote(
-    url: URL(string: "https://example.com/image.png"),
-    imageColor: .blue,
-    placeholder: Image(systemName: "photo"),
-    placeholderColor: .gray
-).view()
-```
-
-## ❌ Avoid using it for simple static images outside components:
+### ❌ Avoid using it for simple static images outside components
 
 ```swift
 // Overkill:
-CustomImage.app(image: Image("logo"), color: .primary500)
+CustomImage.app(image: Image("logo"), color: .accentColor)
     .view()
     .scaledToFit()
     .frame(width: 24, height: 24)
@@ -92,7 +133,7 @@ Image("logo")
     .resizable()
     .scaledToFit()
     .frame(width: 24, height: 24)
-    .foregroundColor(.primary500)
+    .foregroundColor(.accentColor)
 ```
 
 ## 🧠 Remote Handling Logic
@@ -104,24 +145,6 @@ If the main URL is missing or fails, fallback images (local or remote) are rende
 Supports recursive placeholder fallback with nested `CachedAsyncImage` usage.
 
 ## 💡 Usage Examples
-
-### Static Image
-
-```swift
-// Overkill:
-CustomImage.app(image: Image("star"), color: .yellow)
-    .view()
-    .scaledToFit()
-    .frame(width: 24, height: 24)
-
-// Prefer:
-Image("star")
-    .renderingMode(.template)
-    .resizable()
-    .scaledToFit()
-    .frame(width: 24, height: 24)
-    .foregroundColor(.yellow)
-```
 
 ### Remote Image with Local Placeholder
 
@@ -146,6 +169,13 @@ CustomImage.remoteIncludingRemotePlaceholder(
 ).view()
 ```
 
+### Tinted Template Image
+
+```swift
+CustomImage.app(image: Image(systemName: "heart.fill"), color: nil)
+    .view(mode: .template(color: .red))
+```
+
 ## ⚙️ Dependencies
 
 - 🔄 Uses `CachedAsyncImage` under the hood for all remote image handling
@@ -154,3 +184,7 @@ CustomImage.remoteIncludingRemotePlaceholder(
 ## 🔗 Related Documentation
 
 See also: [CachedAsyncImage](https://github.com/petomuro/CachedAsyncImage)
+
+## 📄 License
+
+MIT. See [LICENSE](LICENSE).
