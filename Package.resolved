@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/petomuro/CachedAsyncImage",
       "state" : {
-        "revision" : "c623c513611e2bba1c40b328adc6ba3faf6f891c",
-        "version" : "1.0.1"
+        "revision" : "f7b60279b7a7f3869e84b64541591ae1088c5df5",
+        "version" : "1.0.2"
       }
     }
   ],

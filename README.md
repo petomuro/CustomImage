@@ -7,7 +7,7 @@
 ## 📋 Requirements
 
 - iOS 15+
-- Swift 6.1+ (Xcode 16.3+)
+- Swift 5.9+
 
 ## 📦 Installation
 
@@ -15,13 +15,13 @@
 
 1. **File → Add Package Dependencies…**
 2. Enter `https://github.com/petomuro/CustomImage`
-3. Choose **Up to Next Major Version** from `1.0.0`
+3. Choose **Up to Next Major Version** from `1.0.1`
 
 ### Package.swift
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/petomuro/CustomImage", from: "1.0.0")
+    .package(url: "https://github.com/petomuro/CustomImage", from: "1.0.1")
 ],
 targets: [
     .target(

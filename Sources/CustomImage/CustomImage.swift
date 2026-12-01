@@ -8,7 +8,7 @@
 import CachedAsyncImage
 import SwiftUI
 
-public extension View {
+extension View {
     /// Applies the given transform if the given condition evaluates to `true`.
     /// - Parameters:
     ///   - condition: The condition to evaluate.
@@ -36,7 +36,7 @@ public enum CustomImageRenderingMode {
 }
 
 public enum CustomImage {
-    // color argument is when you want to change color from outside e.g. from DOXXbetUI Demo app
+    /// Local image. Pass `color` to tint it as a template from the outside, e.g. by the caller of a component.
     case app(image: Image, color: Color?)
     case remote(url: URL?, imageColor: Color? = nil, placeholder: Image?, placeholderColor: Color? = nil)
     case remoteIncludingRemotePlaceholder(
@@ -48,7 +48,7 @@ public enum CustomImage {
     )
 
     /// Use `mode .template(color: Color? = nil)` to set rendering mode from `inside` e.g. directly in component.
-    /// If you set color in CustomImage, there is no additional set up required - do not use `mode` arguent
+    /// If you set color in CustomImage, there is no additional set up required - do not use `mode` argument
     ///
     /// - Parameters:
     ///   - isResizable: if content (image) should be treated as resizable
